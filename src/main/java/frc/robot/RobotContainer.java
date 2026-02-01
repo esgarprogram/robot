@@ -22,6 +22,9 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.ExampleSubsystem;
+import frc.robot.subsystems.SubExampleSub;
+import frc.robot.subsystems.Thesub;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import java.io.File;
 import swervelib.SwerveInputStream;
@@ -37,11 +40,11 @@ public class RobotContainer
   // Replace with CommandPS4Controller or CommandJoystick if needed
   final         CommandPS5Controller driverController = new CommandPS5Controller(0);
   private final CommandPS5Controller m_operatorController = new CommandPS5Controller(OperatorConstants.OPERATOR_CONTROLLER_PORT);
-
-
+  private final ExampleSubsystem rollerExampleSubsystem = new ExampleSubsystem();
+  private final Thesub thesubsubsystem = new Thesub();
 
   
-
+ 
   // The robot's subsystems and commands are defined here...
   private final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve/maxSwerve"));
@@ -107,7 +110,21 @@ public class RobotContainer
    * controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight joysticks}.
    */
   private void configureBindings()
+ 
   {
+    m_operatorController.cross() .whileTrue(rollerExampleSubsystem.one());
+    m_operatorController.square() .whileTrue(rollerExampleSubsystem.negativeOne());
+    m_operatorController.circle() . onTrue(rollerExampleSubsystem.timeOne());
+     m_operatorController.triangle() .onTrue(rollerExampleSubsystem. timeNegitiveOne());
+    m_operatorController.L1() .onTrue  (thesubsubsystem .two());
+    
+
+
+
+
+
+
+
 
     Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
     Command driveFieldOrientedDirectAngleKeyboard      = drivebase.driveFieldOriented(driveDirectAngleKeyboard);
